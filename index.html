@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل البناء في ماين كرافت</title>
+  <style>
+    :root {
+      --bg: #1e2923;
+      --card: #26352d;
+      --card-hover: #2d3f35;
+      --accent: #5cb85c;
+      --accent-dark: #3d8b3d;
+      --wood: #b07d4b;
+      --stone: #8a9490;
+      --text: #f3f7f4;
+      --muted: #b7c4bc;
+      --border: #3a4f43;
+      --danger: #d9534f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2d4c3b 0%, #1b2d23 100%);
+      border-bottom: 4px solid var(--accent);
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #17211c;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    nav button:hover,
+    nav button.active {
+      background: var(--accent);
+      color: #0e1a12;
+      font-weight: bold;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 28px auto;
+      padding: 0 18px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .compare-box {
+      background: #1b2620;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .badge.bad { background: rgba(217, 83, 79, 0.2); color: #ff9c99; }
+    .badge.good { background: rgba(92, 184, 92, 0.2); color: #9be89b; }
+
+    .pixel-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 26px);
+      gap: 2px;
+      justify-content: center;
+      margin: 12px auto;
+    }
+
+    .px {
+      width: 26px;
+      height: 26px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .b-air { background: #16201b; }
+    .b-wood { background: #9c6b3b; }
+    .b-log { background: #5a3a1e; }
+    .b-stone { background: #7f8783; }
+    .b-roof { background: #8e3b2e; }
+    .b-glass { background: #8bd3dd; }
+    .b-leaf { background: #3f7d3a; }
+    .b-torch { background: #f4d35e; }
+
+    .palette-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .palette-buttons button {
+      background: #1b2620;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .palette-buttons button.active {
+      background: var(--wood);
+      color: #fff;
+      border-color: var(--wood);
+      font-weight: bold;
+    }
+
+    .swatch-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .swatch {
+      background: #1b2620;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .swatch:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .swatch-color {
+      height: 44px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .swatch small {
+      color: var(--muted);
+      display: block;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #1b2620;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .checklist-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 14px;
+      background: #141d18;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 18px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-dark), #7ee07e);
+      transition: width 0.3s ease;
+    }
+
+    .project-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .project-tabs button {
+      background: #1b2620;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .project-tabs button.active {
+      background: var(--accent);
+      color: #0e1a12;
+      font-weight: bold;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #0e1a12;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 30px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>دليل البناء في ماين كرافت</h1>
+    <p>تعلم أساسيات البناء الاحترافي، تنسيق الألوان، ومشاريع جاهزة خطوة بخطوة في ملف واحد تفاعلي.</p>
+  </header>
+
+  <nav>
+    <button class="active" onclick="showTab('basics', this)">1. أساسيات البناء</button>
+    <button onclick="showTab('projects', this)">2. مخططات جاهزة</button>
+    <button onclick="showTab('palettes', this)">3. منسّق الألوان</button>
+    <button onclick="showTab('checklist', this)">4. قائمة التحقق</button>
+  </nav>
+
+  <main>
+    <!-- القسم الأول: أساسيات البناء -->
+    <section id="basics" class="section active">
+      <div class="card">
+        <h2>أهم قاعدة: العمق والإطار (Depth & Framing)</h2>
+        <p>الفرق الأكبر بين بيت "مربع بسيط" وبيت احترافي هو إخراج الأعمدة الخشبية (Logs) بلوكة واحدة للأمام عن الجدار، وإضافة حواف للسقف.</p>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="compare-box">
+            <span class="badge bad">قبل: جدار مسطح</span>
+            <div class="pixel-grid" id="grid-flat"></div>
+            <p style="font-size:0.9rem;color:var(--muted);">بدون إطار أو عمق، يبدو البناء مثل صندوق عادي.</p>
+          </div>
+          <div class="compare-box">
+            <span class="badge good">بعد: إطار وعمق وتفاصيل</span>
+            <div class="pixel-grid" id="grid-depth"></div>
+            <p style="font-size:0.9rem;color:var(--muted);">أعمدة بارزة، سقف مائل، نوافذ غائرة، ونباتات خارجية.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>قاعدة الـ 3-4 بلوكات</h2>
+          <p>لا تستخدم بلوكة واحدة لكل الجدار. امزج بين 3 إلى 4 بلوكات متقاربة اللون (مثل الحجر، الأنديزيت، والـ Cobblestone) لإعطاء ملمس طبيعي.</p>
+        </div>
+        <div class="card">
+          <h2>التدرج والأساس الحجري</h2>
+          <p>اجعل الصف السفلي من أي بيت خشبي من الحجر أو الطوب الحجري، لأن الخشب وحده مباشرة فوق العشب يبدو ضعيفاً بصرياً.</p>
+        </div>
+        <div class="card">
+          <h2>تكسير الخطوط المستقيمة</h2>
+          <p>استخدم السلالم (Stairs)، الألواح (Slabs)، والأسوار (Fences) على زوايا النوافذ وتحت السقف لإضافة انحناءات وتفاصيل.</p>
+        </div>
+        <div class="card">
+          <h2>الإضاءة والبيئة المحيطة</h2>
+          <p>استبدل المشاعل العشوائية بالفوانيس (Lanterns)، وأضف أوراق شجر (Leaves) ومسارات حجرية حول البيت.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: مخططات جاهزة -->
+    <section id="projects" class="section">
+      <div class="card">
+        <h2>مخططات بناء عملية خطوة بخطوة</h2>
+        <div class="project-tabs">
+          <button class="active" onclick="loadProject('cottage', this)">كوخ خشبي (5×7)</button>
+          <button onclick="loadProject('tower', this)">برج مراقبة حجري</button>
+          <button onclick="loadProject('bridge', this)">جسر بسيط</button>
+        </div>
+        <div id="project-content"></div>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: منسق الألوان -->
+    <section id="palettes" class="section">
+      <div class="card">
+        <h2>منسّق ألوان البلوكات (اضغط على البلوكة لنسخ اسمها الإنجليزي)</h2>
+        <div class="palette-buttons" id="palette-buttons"></div>
+        <div class="swatch-list" id="swatch-list"></div>
+      </div>
+    </section>
+
+    <!-- القسم الرابع: قائمة التحقق -->
+    <section id="checklist" class="section">
+      <div class="card">
+        <h2>قائمة مراجعة قبل إنهاء أي بناء</h2>
+        <p style="color:var(--muted);">يتم حفظ تقدمك تلقائياً في المتصفح.</p>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <p id="progress-text" style="margin-bottom:14px;font-weight:bold;"></p>
+        <div id="checklist-items"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    تم إنشاء هذا الدليل كملف HTML واحد مستقل يعمل بدون إنترنت وجاهز للرفع مباشرة على GitHub Pages.
+  </footer>
+
+  <div class="toast" id="toast">تم النسخ!</div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    const flatLayout = [
+      'b-wood','b-wood','b-wood','b-wood','b-wood','b-wood','b-wood',
+      'b-wood','b-wood','b-wood','b-wood','b-wood','b-wood','b-wood',
+      'b-wood','b-glass','b-wood','b-wood','b-wood','b-glass','b-wood',
+      'b-wood','b-wood','b-wood','b-log','b-wood','b-wood','b-wood',
+      'b-wood','b-wood','b-wood','b-log','b-wood','b-wood','b-wood'
+    ];
+
+    const depthLayout = [
+      'b-air','b-air','b-roof','b-roof','b-roof','b-air','b-air',
+      'b-air','b-roof','b-log','b-roof','b-log','b-roof','b-air',
+      'b-roof','b-log','b-glass','b-wood','b-glass','b-log','b-roof',
+      'b-air','b-log','b-torch','b-log','b-torch','b-log','b-air',
+      'b-leaf','b-stone','b-stone','b-log','b-stone','b-stone','b-leaf'
+    ];
+
+    function renderGrid(id, data) {
+      const el = document.getElementById(id);
+      el.innerHTML = data.map(c => `<div class="px ${c}"></div>`).join('');
+    }
+    renderGrid('grid-flat', flatLayout);
+    renderGrid('grid-depth', depthLayout);
+
+    const projects = {
+      cottage: {
+        title: 'كوخ خشبي دافئ (مقاس 5×7)',
+        materials: ['جذوع بلوط (Oak Log)', 'ألواح بلوط (Oak Planks)', 'حجر مرصوف (Cobblestone)', 'سلالم سبروس (Spruce Stairs)', 'ألواح زجاجية (Glass Panes)', 'فوانيس (Lanterns)'],
+        steps: [
+          'ابنِ أساساً مستطيلاً بأبعاد 5×7 من الحجر المرصوف (Cobblestone).',
+          'ارفع أعمدة من جذوع البلوط في الزوايا الأربع بارتفاع 4 بلوكات.',
+          'املأ الجدران بألواح البلوط للداخل بمسافة بلوكة واحدة لعمل عمق.',
+          'ضع النوافذ باستخدام Glass Panes بدلاً من البلوكات الكاملة.',
+          'اصنع سقفاً مائلاً باستخدام Spruce Stairs مع بروز بلوكة واحدة للخارج.',
+          'أضف باباً وأوراق شجر أسفل النوافذ وفانوسين على جانبي المدخل.'
+        ]
+      },
+      tower: {
+        title: 'برج مراقبة حجري',
+        materials: ['طوب حجري (Stone Bricks)', 'أنديزيت (Andesite)', 'جذوع سبروس (Spruce Log)', 'أسوار خشبية (Oak Fence)', 'مشاعل أو فوانيس'],
+        steps: [
+          'ابنِ قاعدة مربعة 5×5 من الطوب الحجري مع دعم الزوايا بالأنديزيت.',
+          'ارفع الجدران إلى ارتفاع 10 إلى 14 بلوكة مع فتحات صغيرة (Slits) للنوافذ.',
+          'في الأعلى، وسّع الحافة بلوكة واحدة للخارج باستخدام سلالم مقلوبة.',
+          'أضف شرفة من الأسوار الخشبية وجذوع السبروس في الأركان.',
+          'ضع سلماً داخلياً (Ladder) للوصول إلى القمة مع إضاءة كافية.'
+        ]
+      },
+      bridge: {
+        title: 'جسر قوسي بسيط فوق النهر',
+        materials: ['ألواح خشبية (Spruce Slabs)', 'جذوع (Spruce Log)', 'حجر مرصوف (Cobblestone)', 'أسوار (Spruce Fence)', 'فوانيس (Lanterns)'],
+        steps: [
+          'حدد عرض الجسر (3 أو 5 بلوكات) ومد خطاً مستقيماً بين الضفتين.',
+          'ارفع وسط الجسر بمقدار بلوكة أو بلوكتين باستخدام Slabs لتشكيل قوس خفيف.',
+          'ضع أعمدة حجرية أو خشبية في الماء لدعم الجسر من الجوانب.',
+          'أضف حواجز من الأسوار الخشبية على الجانبين مع تعليق فوانيس فوق الأعمدة.'
+        ]
+      }
+    };
+
+    function loadProject(key, btn) {
+      document.querySelectorAll('.project-tabs button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const p = projects[key];
+      document.getElementById('project-content').innerHTML = `
+        <h3 style="margin-bottom:10px;color:#fff;">${p.title}</h3>
+        <p><strong>المواد المطلوبة:</strong> ${p.materials.join(' • ')}</p>
+        <ol style="margin-top:12px;padding-right:22px;">
+          ${p.steps.map(s => `<li style="margin-bottom:8px;">${s}</li>`).join('')}
+        </ol>
+      `;
+    }
+    loadProject('cottage');
+
+    const palettes = {
+      'ريفي كلاسيكي': [
+        { ar: 'جذع بلوط', en: 'oak_log', hex: '#6f5034' },
+        { ar: 'ألواح سبروس', en: 'spruce_planks', hex: '#725430' },
+        { ar: 'حجر مرصوف', en: 'cobblestone', hex: '#7f7f7f' },
+        { ar: 'أوراق شجر', en: 'oak_leaves', hex: '#3d7a36' }
+      ],
+      'عصري (Modern)': [
+        { ar: 'خرسانة بيضاء', en: 'white_concrete', hex: '#cfd5d6' },
+        { ar: 'خرسانة رمادية', en: 'gray_concrete', hex: '#36393d' },
+        { ar: 'خشب أكاسيا/سبروس', en: 'spruce_planks', hex: '#725430' },
+        { ar: 'زجاج أسود خفيف', en: 'black_stained_glass', hex: '#191919' }
+      ],
+      'قرون وسطى': [
+        { ar: 'طوب حجري', en: 'stone_bricks', hex: '#7a7a7a' },
+        { ar: 'أنديزيت', en: 'andesite', hex: '#888888' },
+        { ar: 'جذع دارك أوك', en: 'dark_oak_log', hex: '#3c2e1a' },
+        { ar: 'حجر أسود مصقول', en: 'deepslate_tiles', hex: '#36363c' }
+      ],
+      'صحراوي': [
+        { ar: 'حجر رملي', en: 'sandstone', hex: '#d8cb9b' },
+        { ar: 'حجر رملي ناعم', en: 'smooth_sandstone', hex: '#e0d6aa' },
+        { ar: 'تيراكوتا برتقالي', en: 'orange_terracotta', hex: '#a15325' },
+        { ar: 'خشب البتولا', en: 'birch_planks', hex: '#c0af79' }
+      ]
+    };
+
+    const pBtns = document.getElementById('palette-buttons');
+    const sList = document.getElementById('swatch-list');
+    Object.keys(palettes).forEach((name, idx) => {
+      const btn = document.createElement('button');
+      btn.textContent = name;
+      if (idx === 0) btn.classList.add('active');
+      btn.onclick = () => {
+        document.querySelectorAll('.palette-buttons button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPalette(name);
+      };
+      pBtns.appendChild(btn);
+    });
+
+    function renderPalette(name) {
+      sList.innerHTML = palettes[name].map(item => `
+        <div class="swatch" onclick="copyText('${item.en}')">
+          <div class="swatch-color" style="background:${item.hex};"></div>
+          <strong>${item.ar}</strong>
+          <small>${item.en}</small>
+        </div>
+      `).join('');
+    }
+    renderPalette('ريفي كلاسيكي');
+
+    function copyText(txt) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      const toast = document.getElementById('toast');
+      toast.textContent = `تم نسخ: ${txt}`;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 1800);
+    }
+
+    const checklistData = [
+      'أضفت أعمدة بارزة لتكوين عمق في الجدران',
+      'استخدمت أساساً حجرياً أسفل الخشب',
+      'مزجت بين 3 بلوكات متقاربة اللون على الأقل',
+      'استبدلت البلوكات الزجاجية الكاملة بـ Glass Panes',
+      'أضفت بروزاً للسقف (Overhang) بمقدار بلوكة',
+      'وزّعت الإضاءة بشكل جيد لمنع ظهور الوحوش',
+      'زيّنت محيط البناء بأشجار وأزهار أو مسارات'
+    ];
+
+    const savedChecks = JSON.parse(localStorage.getItem('mc_build_checks') || '[]');
+    const cContainer = document.getElementById('checklist-items');
+
+    function updateProgress() {
+      const checkedCount = document.querySelectorAll('#checklist-items input:checked').length;
+      const pct = Math.round((checkedCount / checklistData.length) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = `الإنجاز: ${checkedCount} من ${checklistData.length} (${pct}%)`;
+    }
+
+    checklistData.forEach((text, i) => {
+      const label = document.createElement('label');
+      label.className = 'checklist-item';
+      const checked = savedChecks.includes(i) ? 'checked' : '';
+      label.innerHTML = `<input type="checkbox" data-idx="${i}" ${checked} /><span>${text}</span>`;
+      label.querySelector('input').addEventListener('change', () => {
+        const active = [...document.querySelectorAll('#checklist-items input:checked')].map(el => Number(el.dataset.idx));
+        localStorage.setItem('mc_build_checks', JSON.stringify(active));
+        updateProgress();
+      });
+      cContainer.appendChild(label);
+    });
+    updateProgress();
+  </script>
+</body>
+</html>
